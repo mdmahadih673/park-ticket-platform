@@ -1,0 +1,19 @@
+{
+  "name": "park-ticket-platform-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix frontend run start",
+    "lint": "npm --prefix frontend run lint",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "format": "npm --prefix frontend exec prettier -- --write .",
+    "format:check": "npm --prefix frontend exec prettier -- --check .",
+    "backend:dev": "npm --prefix backend run dev",
+    "backend:typecheck": "npm --prefix backend run typecheck",
+    "backend:build": "npm --prefix backend run build",
+    "backend:start": "npm --prefix backend run start",
+    "backend:check": "npm --prefix backend run check"
+  }
+}

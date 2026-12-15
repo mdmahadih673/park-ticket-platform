@@ -1,0 +1,719 @@
+openapi: 3.1.0
+info:
+  title: Park Ticket & Management Platform API
+  version: 1.0.0-draft
+  description: >
+    Single-park management and ticket booking platform API (Bangladesh, BDT, Asia/Dhaka).
+    Custom REST endpoints are under /api/v1. Authentication is handled separately by Better Auth
+    at Express /api/auth/* and reached by browsers through /api/backend/api/auth/*; it is not
+    described as a /api/v1 operation in this OpenAPI document. See docs/backend/AUTHENTICATION.md.
+servers:
+  - url: /api/v1
+    description: Versioned API v1
+
+components:
+  securitySchemes:
+    sessionAuth:
+      type: apiKey
+      in: cookie
+      name: session_id
+
+  parameters:
+    PageParam:
+      name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    LimitParam:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+
+  schemas:
+    UserRole:
+      type: string
+      enum: [CUSTOMER, PARK_STAFF, SHOP_OWNER, ENTERTAINMENT_OPERATOR, PRIMARY_PARK_MANAGER, SUPER_ADMIN]
+    BookingType:
+      type: string
+      enum: [INDIVIDUAL, GROUP]
+    BookingStatus:
+      type: string
+      enum: [PENDING_PAYMENT, RESERVED, CONFIRMED, EXPIRED, CANCELLED]
+    PaymentStatus:
+      type: string
+      enum: [UNPAID, PENDING, PAID, FAILED, CANCELLED]
+    PaymentAttemptStatus:
+      type: string
+      enum: [INITIATED, PENDING, SUCCEEDED, FAILED, CANCELLED]
+    TicketStatus:
+      type: string
+      enum: [VALID, PARTIALLY_REDEEMED, REDEEMED, VOID]
+    ScanOutcome:
+      type: string
+      enum: [APPROVED, IDEMPOTENT_RETRY, INVALID_TOKEN, UNCONFIRMED_BOOKING, WRONG_DATE, ALREADY_REDEEMED]
+    OperatorType:
+      type: string
+      enum: [SHOP, ENTERTAINMENT_CENTER]
+    OperatorStatus:
+      type: string
+      enum: [PENDING_APPROVAL, APPROVED, REJECTED, SUSPENDED]
+
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              type: object
+              additionalProperties: true
+
+    PaginationMeta:
+      type: object
+      required: [page, limit, total_items, total_pages]
+      properties:
+        page: { type: integer }
+        limit: { type: integer }
+        total_items: { type: integer }
+        total_pages: { type: integer }
+
+    UserSummary:
+      type: object
+      required: [id, email, full_name, role, is_active]
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email }
+        full_name: { type: string }
+        role: { $ref: '#/components/schemas/UserRole' }
+        is_active: { type: boolean }
+
+    Park:
+      type: object
+      required: [id, name, ticket_price_bdt]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        description: { type: [string, "null"] }
+        operating_hours: { type: [string, "null"] }
+        ticket_price_bdt: { type: number, minimum: 0 }
+
+    DailyAvailability:
+      type: object
+      required: [operating_date, is_open, capacity_limit, reserved_headcount, remaining_capacity, is_bookable]
+      properties:
+        operating_date: { type: string, format: date }
+        is_open: { type: boolean }
+        capacity_limit: { type: integer, minimum: 0 }
+        reserved_headcount: { type: integer, minimum: 0 }
+        remaining_capacity: { type: integer, minimum: 0 }
+        is_bookable: { type: boolean }
+
+    PaymentRecord:
+      type: object
+      required: [id, booking_id, amount_bdt, status]
+      properties:
+        id: { type: string, format: uuid }
+        booking_id: { type: string, format: uuid }
+        amount_bdt: { type: number }
+        status: { $ref: '#/components/schemas/PaymentStatus' }
+        flow_type: { type: [string, "null"] }
+        settled_at: { type: [string, "null"], format: date-time }
+
+    PaymentAttempt:
+      type: object
+      required: [id, payment_record_id, booking_id, idempotency_key, amount_bdt, status, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        payment_record_id: { type: string, format: uuid }
+        booking_id: { type: string, format: uuid }
+        idempotency_key: { type: string }
+        provider: { type: [string, "null"] }
+        method: { type: [string, "null"] }
+        amount_bdt: { type: number }
+        status: { $ref: '#/components/schemas/PaymentAttemptStatus' }
+        external_reference: { type: [string, "null"] }
+        failure_reason: { type: [string, "null"] }
+        created_at: { type: string, format: date-time }
+
+    PaymentAttemptResult:
+      type: object
+      required: [payment_record, payment_attempt]
+      properties:
+        payment_record: { $ref: '#/components/schemas/PaymentRecord' }
+        payment_attempt: { $ref: '#/components/schemas/PaymentAttempt' }
+
+    Ticket:
+      type: object
+      required: [id, token, visit_date, entitled_count, redeemed_count, status]
+      properties:
+        id: { type: string, format: uuid }
+        token: { type: string }
+        visit_date: { type: string, format: date }
+        entitled_count: { type: integer, minimum: 1 }
+        redeemed_count: { type: integer, minimum: 0 }
+        status: { $ref: '#/components/schemas/TicketStatus' }
+        redeemed_at: { type: [string, "null"], format: date-time }
+
+    BookingSummary:
+      type: object
+      required: [id, booking_reference, operating_date, booking_type, visitor_count, total_amount_bdt, status, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        booking_reference: { type: string }
+        operating_date: { type: string, format: date }
+        booking_type: { $ref: '#/components/schemas/BookingType' }
+        visitor_count: { type: integer, minimum: 1 }
+        unit_price_bdt: { type: number }
+        total_amount_bdt: { type: number }
+        status: { $ref: '#/components/schemas/BookingStatus' }
+        created_at: { type: string, format: date-time }
+
+    BookingDetail:
+      allOf:
+        - $ref: '#/components/schemas/BookingSummary'
+        - type: object
+          properties:
+            payment_record: { $ref: '#/components/schemas/PaymentRecord' }
+            tickets:
+              type: array
+              items: { $ref: '#/components/schemas/Ticket' }
+
+    OperatorProfile:
+      type: object
+      required: [id, user_id, operator_type, business_name, status]
+      properties:
+        id: { type: string, format: uuid }
+        user_id: { type: string, format: uuid }
+        operator_type: { $ref: '#/components/schemas/OperatorType' }
+        business_name: { type: string }
+        description: { type: [string, "null"] }
+        in_park_location: { type: [string, "null"] }
+        operating_hours: { type: [string, "null"] }
+        status: { $ref: '#/components/schemas/OperatorStatus' }
+        rejection_reason: { type: [string, "null"] }
+
+    GateValidationResponse:
+      type: object
+      required: [outcome, visitors_admitted, scanned_at, idempotent_replay]
+      properties:
+        outcome: { $ref: '#/components/schemas/ScanOutcome' }
+        visitors_admitted: { type: integer, minimum: 0 }
+        scanned_at: { type: string, format: date-time }
+        idempotent_replay: { type: boolean }
+        redeemed_at: { type: [string, "null"], format: date-time }
+
+paths:
+  /park:
+    get:
+      summary: Get single-park overview and approved operators
+      responses:
+        "200":
+          description: Park overview
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [park, approved_operators]
+                properties:
+                  park: { $ref: '#/components/schemas/Park' }
+                  approved_operators:
+                    type: array
+                    items: { $ref: '#/components/schemas/OperatorProfile' }
+
+  /park/availability:
+    get:
+      summary: Get opened dates and remaining daily capacity
+      parameters:
+        - name: from
+          in: query
+          required: true
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        "200":
+          description: Availability list
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/DailyAvailability' }
+
+  /bookings:
+    post:
+      summary: Create an individual or group booking (Customer only)
+      security: [{ sessionAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [operating_date, booking_type, visitor_count]
+              properties:
+                operating_date: { type: string, format: date }
+                booking_type: { $ref: '#/components/schemas/BookingType' }
+                visitor_count: { type: integer, minimum: 1 }
+      responses:
+        "201":
+          description: Booking created and capacity reserved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BookingDetail' }
+        "401": { description: Unauthenticated, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+        "403": { description: Forbidden, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+        "409": { description: Date not available or capacity exceeded, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+
+    get:
+      summary: List own bookings (Customer only)
+      security: [{ sessionAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/PageParam' }
+        - { $ref: '#/components/parameters/LimitParam' }
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/BookingStatus' }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [created_at:desc, created_at:asc, operating_date:asc], default: created_at:desc }
+      responses:
+        "200":
+          description: Paginated bookings
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, pagination]
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/BookingSummary' } }
+                  pagination: { $ref: '#/components/schemas/PaginationMeta' }
+
+  /bookings/{bookingId}:
+    get:
+      summary: Get own booking detail and QR tickets (Customer owner only)
+      security: [{ sessionAuth: [] }]
+      parameters:
+        - name: bookingId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Booking detail
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BookingDetail' }
+        "403": { description: Forbidden, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+        "404": { description: Not found, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+
+  /bookings/{bookingId}/payments:
+    post:
+      summary: Initiate/record a payment attempt (Pending UD-001)
+      security: [{ sessionAuth: [] }]
+      parameters:
+        - name: bookingId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string, maxLength: 128 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                method: { type: string }
+      responses:
+        "200":
+          description: Idempotent replay of existing payment attempt
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PaymentAttemptResult' }
+        "201":
+          description: Payment attempt recorded
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PaymentAttemptResult' }
+        "409": { description: Invalid booking state, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+
+  /gate/validate:
+    post:
+      summary: Validate and redeem a QR ticket at the gate (Active Park Staff)
+      security: [{ sessionAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, scan_attempt_id]
+              properties:
+                token: { type: string }
+                scan_attempt_id: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Entry approved (or idempotent replay of stored result)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GateValidationResponse' }
+        "403": { description: Forbidden or deactivated staff, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+        "404": { description: Invalid token, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+        "409": { description: Wrong date, unconfirmed booking, or already redeemed, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+
+  /operators/register:
+    post:
+      summary: Register a Shop Owner or Entertainment Center Operator (Pending Approval)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password, full_name, operator_type, business_name]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+                full_name: { type: string }
+                operator_type: { $ref: '#/components/schemas/OperatorType' }
+                business_name: { type: string }
+                description: { type: string }
+                in_park_location: { type: string }
+                operating_hours: { type: string }
+      responses:
+        "201":
+          description: Application submitted
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OperatorProfile' }
+        "409": { description: Email already exists, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+
+  /operators/me:
+    get:
+      summary: Get own operator onboarding status and profile
+      security: [{ sessionAuth: [] }]
+      responses:
+        "200":
+          description: Operator profile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OperatorProfile' }
+
+  /operators/me/profile:
+    patch:
+      summary: Update own business profile (Approved operators only)
+      security: [{ sessionAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                business_name: { type: string }
+                description: { type: string }
+                in_park_location: { type: string }
+                operating_hours: { type: string }
+      responses:
+        "200":
+          description: Updated operator profile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OperatorProfile' }
+        "403": { description: Operator not approved, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+
+  /manager/park:
+    patch:
+      summary: Update single-park settings and ticket price (Primary Park Manager)
+      security: [{ sessionAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                description: { type: string }
+                operating_hours: { type: string }
+                ticket_price_bdt: { type: number, minimum: 0 }
+      responses:
+        "200":
+          description: Updated park
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Park' }
+
+  /manager/capacity/{operatingDate}:
+    put:
+      summary: Open/close a date and set daily visitor capacity (Primary Park Manager)
+      security: [{ sessionAuth: [] }]
+      parameters:
+        - name: operatingDate
+          in: path
+          required: true
+          schema: { type: string, format: date }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [is_open, capacity_limit]
+              properties:
+                is_open: { type: boolean }
+                capacity_limit: { type: integer, minimum: 0 }
+      responses:
+        "200":
+          description: Capacity updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DailyAvailability' }
+        "409": { description: Capacity below reserved headcount, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+
+  /manager/bookings:
+    get:
+      summary: List park bookings for oversight (Primary Park Manager)
+      security: [{ sessionAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/PageParam' }
+        - { $ref: '#/components/parameters/LimitParam' }
+        - name: operating_date
+          in: query
+          schema: { type: string, format: date }
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/BookingStatus' }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [created_at:desc, created_at:asc, operating_date:asc], default: created_at:desc }
+      responses:
+        "200":
+          description: Paginated bookings
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, pagination]
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/BookingSummary' } }
+                  pagination: { $ref: '#/components/schemas/PaginationMeta' }
+
+  /manager/operators:
+    get:
+      summary: List independent operators (Primary Park Manager)
+      security: [{ sessionAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/PageParam' }
+        - { $ref: '#/components/parameters/LimitParam' }
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/OperatorStatus' }
+        - name: operator_type
+          in: query
+          schema: { $ref: '#/components/schemas/OperatorType' }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [created_at:desc, created_at:asc], default: created_at:desc }
+      responses:
+        "200":
+          description: Paginated operators
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, pagination]
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/OperatorProfile' } }
+                  pagination: { $ref: '#/components/schemas/PaginationMeta' }
+
+  /manager/operators/{operatorId}/decision:
+    post:
+      summary: Approve, reject, or suspend an operator (Primary Park Manager)
+      security: [{ sessionAuth: [] }]
+      parameters:
+        - name: operatorId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision: { type: string, enum: [APPROVED, REJECTED, SUSPENDED] }
+                rejection_reason: { type: string }
+      responses:
+        "200":
+          description: Operator status updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OperatorProfile' }
+        "404": { description: Operator not found, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+
+  /manager/staff:
+    get:
+      summary: List Park Staff accounts (Primary Park Manager)
+      security: [{ sessionAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/PageParam' }
+        - { $ref: '#/components/parameters/LimitParam' }
+        - name: is_active
+          in: query
+          schema: { type: boolean }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [created_at:desc, created_at:asc, full_name:asc], default: created_at:desc }
+      responses:
+        "200":
+          description: Paginated staff list
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, pagination]
+                properties:
+                  data: { type: array, items: { $ref: '#/components/schemas/UserSummary' } }
+                  pagination: { $ref: '#/components/schemas/PaginationMeta' }
+    post:
+      summary: Create a Park Staff account (Primary Park Manager)
+      security: [{ sessionAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password, full_name]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+                full_name: { type: string }
+      responses:
+        "201":
+          description: Staff created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UserSummary' }
+        "409": { description: Email already exists, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+
+  /manager/staff/{staffId}:
+    patch:
+      summary: Activate or deactivate a Park Staff account (Primary Park Manager)
+      security: [{ sessionAuth: [] }]
+      parameters:
+        - name: staffId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [is_active]
+              properties:
+                is_active: { type: boolean }
+      responses:
+        "200":
+          description: Staff status updated
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UserSummary' }
+        "404": { description: Staff not found, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+
+  /admin/park/provision:
+    post:
+      summary: Provision single park and assign Primary Park Manager (Super Admin)
+      security: [{ sessionAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [park, manager]
+              properties:
+                park:
+                  type: object
+                  required: [name, ticket_price_bdt]
+                  properties:
+                    name: { type: string }
+                    description: { type: string }
+                    operating_hours: { type: string }
+                    ticket_price_bdt: { type: number, minimum: 0 }
+                manager:
+                  type: object
+                  required: [email, password, full_name]
+                  properties:
+                    email: { type: string, format: email }
+                    password: { type: string, minLength: 8 }
+                    full_name: { type: string }
+      responses:
+        "201":
+          description: Single park and Primary Park Manager provisioned
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [park, manager]
+                properties:
+                  park: { $ref: '#/components/schemas/Park' }
+                  manager: { $ref: '#/components/schemas/UserSummary' }
+        "409": { description: Park already provisioned or email exists, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+
+  /admin/settings:
+    get:
+      summary: Get platform-wide settings (Super Admin)
+      security: [{ sessionAuth: [] }]
+      responses:
+        "200":
+          description: Platform settings
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+    patch:
+      summary: Update platform-wide settings (Super Admin)
+      security: [{ sessionAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Updated platform settings
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true

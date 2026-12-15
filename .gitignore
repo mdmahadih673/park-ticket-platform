@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js and build output
+.next/
+out/
+dist/
+build/
+.cache/
+.turbo/
+
+# Environment files (keep example templates)
+.env*
+!.env.example
+
+# Deployment and test artifacts
+.vercel/
+coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+*.lcov
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# IDE/editor and operating system files
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
