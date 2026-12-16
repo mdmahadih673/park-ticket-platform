@@ -1,8 +1,4 @@
 import app from "./app.js";
-import { getBackendPort } from "./config/env.js";
+import { connectToMongoDB } from "./config/db.js";
 
-const port = getBackendPort();
-
-app.listen(port, () => {
-  console.log(`[backend] Server listening on port ${port}`);
-});
+app.listen(5000, () => {connectToMongoDB()});
