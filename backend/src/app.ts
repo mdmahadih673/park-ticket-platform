@@ -1,9 +1,10 @@
 import express, { type Express, type Request, type Response } from 'express';
-import { availabilityRouter } from './modules/Availability/availability.route.js';
+
+import router from './Route/index.js';
 
 const app: Express = express();
 
-app.use('/availability', availabilityRouter);
+app.use("/api/v1/", router);
 
 app.get('/', (req: Request, res: Response) => {
   res.send('Hello World!');

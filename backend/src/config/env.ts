@@ -19,6 +19,10 @@ const backendEnvSchema = z.object({
 
 let cachedEnv: BackendEnv | null = null;
 
+export function getBackendPort() {
+  return backendEnvSchema.shape.PORT.parse(process.env.PORT);
+}
+
 /**
  * Validates and returns backend environment variables using Zod.
  * Fails fast when required MongoDB or Better Auth settings are missing.

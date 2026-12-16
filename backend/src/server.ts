@@ -1,3 +1,8 @@
 import app from "./app.js";
+import { getBackendPort } from "./config/env.js";
 
-app.listen(5000);
+const port = getBackendPort();
+
+app.listen(port, () => {
+  console.log(`[backend] Server listening on port ${port}`);
+});
