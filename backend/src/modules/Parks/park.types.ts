@@ -1,4 +1,5 @@
 import { ObjectId } from "mongodb";
+import { db } from "../../config/db.js";
 
 export interface Park {
   _id: ObjectId;
@@ -16,3 +17,5 @@ export interface Park {
   created_at: Date;
   updated_at: Date;
 }
+
+export const parkSchema = db.collection<Park>("parks");
