@@ -35,6 +35,9 @@ body {
 
 * { box-sizing: border-box; }
 
+.skip-link { position: fixed; z-index: 20; top: 12px; left: 12px; display: inline-flex; min-height: 44px; align-items: center; padding: 0 16px; border-radius: 8px; color: #ffffff; background: #0f766e; font-size: 14px; font-weight: 650; text-decoration: none; transform: translateY(calc(-100% - 16px)); transition: transform 160ms ease; }
+.skip-link:focus-visible { transform: translateY(0); }
+
 .home-page { min-height: 100svh; overflow: hidden; }
 .site-header { position: sticky; top: 0; z-index: 20; background: var(--background); border-bottom: 1px solid var(--border); }
 .nav-shell { width: min(100% - 64px, 1320px); min-height: 82px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 36px; }

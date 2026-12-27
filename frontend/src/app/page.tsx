@@ -11,7 +11,9 @@ const navigation = [
 
 export default function HomePage() {
   return (
-    <main id="home" className="home-page">
+    <>
+      <a className="skip-link" href="#hero-title">Skip to main content</a>
+      <main id="home" className="home-page">
       <header className="site-header">
         <div className="nav-shell">
           <Link className="brand" href="/" aria-label="Parkside home">
@@ -46,7 +48,7 @@ export default function HomePage() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="hero-kicker"><span aria-hidden="true" /> A little closer to nature</p>
-          <h1 id="hero-title">Make room<br />for <span>the outdoors.</span></h1>
+          <h1 id="hero-title" tabIndex={-1}>Make room<br />for <span>the outdoors.</span></h1>
           <p className="hero-description">Trade the noise for open skies, winding paths, and a day well spent together. Your next escape starts here.</p>
           <div className="hero-actions">
             <Link className="book-button" href="/book">Book tickets <ArrowUpRight size={18} aria-hidden="true" /></Link>
@@ -59,6 +61,7 @@ export default function HomePage() {
         </div>
         <div className="hero-edge" aria-hidden="true" />
       </section>
-    </main>
+      </main>
+    </>
   );
 }
