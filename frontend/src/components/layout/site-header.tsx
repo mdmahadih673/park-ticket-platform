@@ -33,7 +33,7 @@ function dashboardPathFor(role: string | null | undefined) {
     case "SHOP_OWNER":
     case "ENTERTAINMENT_OPERATOR": return "/operator";
     case "PRIMARY_PARK_MANAGER": return "/manager";
-    case "SUPER_ADMIN": return "/admin/park";
+    case "SUPER_ADMIN": return "/admin";
     default: return null;
   }
 }

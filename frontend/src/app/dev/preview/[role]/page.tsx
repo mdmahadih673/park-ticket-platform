@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { SuperAdminOverview } from "@/app/admin/page";
 import { RoleDashboard, type DashboardRole } from "@/components/dashboard/role-dashboard";
 
 const previews: Record<DashboardRole, {
@@ -76,6 +77,8 @@ export default async function DeveloperDashboardPreviewPage({ params }: PreviewP
   if (!Object.hasOwn(previews, requestedRole)) notFound();
 
   const role = requestedRole as DashboardRole;
+  if (role === "SUPER_ADMIN") return <SuperAdminOverview preview />;
+
   const preview = previews[role];
 
   return (

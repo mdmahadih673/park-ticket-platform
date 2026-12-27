@@ -1,21 +1,30 @@
 import { RoleDashboard } from "@/components/dashboard/role-dashboard";
 
-export default function SuperAdminDashboardPage() {
+const navigationItems = [
+  { label: "Overview", href: "/admin" },
+  { label: "Park setup", href: "/admin/park" },
+  { label: "Primary Park Manager", href: "/admin/manager" },
+  { label: "Platform settings", href: "/admin/settings" },
+];
+
+export default function SuperAdminParkSetupPage() {
   return (
     <RoleDashboard
       allowedRoles={["SUPER_ADMIN"]}
-      eyebrow="Platform administration"
-      title="Platform overview"
-      description="A platform-level workspace for the documented single-park setup and system-wide settings."
-      navigationItems={[
-        { label: "Park setup", href: "/admin/park" },
-        { label: "Park Manager", href: "/admin/manager" },
-        { label: "Platform settings", href: "/admin/settings" },
-      ]}
+      eyebrow="Single-park setup"
+      title="Park setup"
+      description="Review the documented setup fields for the platform's single park."
+      navigationItems={navigationItems}
+      activeHref="/admin/park"
       sections={[
-        { title: "Single-park provisioning", description: "Provisioning the platform's single park is a Super Admin responsibility." },
-        { title: "Primary Park Manager", description: "Assigning the Primary Park Manager belongs to platform administration." },
-        { title: "Platform settings", description: "Platform-wide settings are managed here; day-to-day park operations stay with Park Management." },
+        {
+          title: "Park details",
+          description: "The setup contract covers park name, description, operating hours, and general entrance ticket price in BDT. No current park record can be loaded because the backend Admin service is not implemented.",
+        },
+        {
+          title: "Provisioning",
+          description: "The documented flow provisions the park and creates its Primary Park Manager together. The route and service are not available in the current backend, so setup cannot be submitted here.",
+        },
       ]}
     />
   );

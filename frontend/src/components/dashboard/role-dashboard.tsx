@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { CircleDashed, Home, LayoutDashboard, UserRound } from "lucide-react";
 import Link from "next/link";
@@ -36,6 +37,7 @@ type RoleDashboardProps = {
   navigationItems?: DashboardNavigationItem[];
   activeHref?: string;
   previewRole?: DashboardRole;
+  statusContent?: ReactNode;
 };
 
 const roleHome: Record<DashboardRole, string> = {
@@ -44,7 +46,7 @@ const roleHome: Record<DashboardRole, string> = {
   SHOP_OWNER: "/operator",
   ENTERTAINMENT_OPERATOR: "/operator",
   PRIMARY_PARK_MANAGER: "/manager",
-  SUPER_ADMIN: "/admin/park",
+  SUPER_ADMIN: "/admin",
 };
 
 export function RoleDashboard({
@@ -56,6 +58,7 @@ export function RoleDashboard({
   navigationItems,
   activeHref,
   previewRole,
+  statusContent,
 }: RoleDashboardProps) {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
@@ -154,13 +157,17 @@ export function RoleDashboard({
             </p>
           )}
 
-          <div className={styles.connectionNotice} role="status">
-            <span className={styles.noticeIcon}><CircleDashed size={18} aria-hidden="true" /></span>
-            <div>
-              <strong>Dashboard data is not connected yet</strong>
-              <p>Workspace sections are ready. Live records and actions will appear when their backend services are connected.</p>
+          {!statusContent && (
+            <div className={styles.connectionNotice} role="status">
+              <span className={styles.noticeIcon}><CircleDashed size={18} aria-hidden="true" /></span>
+              <div>
+                <strong>Dashboard data is not connected yet</strong>
+                <p>Workspace sections are ready. Live records and actions will appear when their backend services are connected.</p>
+              </div>
             </div>
-          </div>
+          )}
+
+          {statusContent}
 
           <section className={styles.section} aria-label={`${title} areas`}>
             <div className={styles.sectionHeading}>
