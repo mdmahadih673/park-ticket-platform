@@ -24,7 +24,30 @@ export function createAuth(db: Db, client: MongoClient) {
     database: mongodbAdapter(db, { client }),
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
+    basePath: "/api/auth",
     trustedOrigins: [env.FRONTEND_URL],
+    user: {
+      additionalFields: {
+        role: {
+          type: "string",
+          required: false,
+          input: false,
+          defaultValue: "CUSTOMER",
+        },
+        is_active: {
+          type: "boolean",
+          required: false,
+          input: false,
+          defaultValue: true,
+        },
+        created_by_user_id: {
+          type: "string",
+          required: false,
+          input: false,
+          defaultValue: null,
+        },
+      },
+    },
     emailAndPassword: {
       enabled: true,
     },

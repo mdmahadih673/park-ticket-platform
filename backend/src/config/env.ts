@@ -10,7 +10,7 @@ const backendEnvSchema = z.object({
   MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
   MONGODB_DB_NAME: z.string().min(1).default("park_ticket_platform"),
   BETTER_AUTH_SECRET: z.string().min(32, "BETTER_AUTH_SECRET must be at least 32 characters long"),
-  BETTER_AUTH_URL: z.string().url().default("http://localhost:4000"),
+  BETTER_AUTH_URL: z.string().url().default("http://localhost:3000"),
   GOOGLE_CLIENT_ID: z.string().optional(),
   GOOGLE_CLIENT_SECRET: z.string().optional(),
   DEFAULT_TIMEZONE: z.literal("Asia/Dhaka").default("Asia/Dhaka"),
