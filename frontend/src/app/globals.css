@@ -128,6 +128,44 @@ body {
   .hero-visual { min-height: 330px; }
 }
 
+.auth-page { display: grid; min-height: 100svh; grid-template-columns: minmax(0, 1fr) minmax(360px, 0.85fr); background: var(--background); }
+.auth-visual { position: relative; display: flex; min-height: 100svh; align-items: flex-end; overflow: hidden; padding: clamp(32px, 6vw, 88px); color: var(--primary-foreground); background: var(--primary); isolation: isolate; }
+.auth-visual::before { position: absolute; z-index: -2; inset: 0; content: ""; background: url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Beautiful_lake_of_Ramna_Park.jpg/1280px-Beautiful_lake_of_Ramna_Park.jpg") center / cover; }
+.auth-visual::after { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(180deg, rgb(15 23 42 / 8%) 15%, rgb(15 23 42 / 78%) 100%); }
+.auth-visual-copy { max-width: 540px; }
+.auth-visual-copy h1 { margin: 0; font-size: clamp(2.75rem, 5vw, 5rem); letter-spacing: -0.06em; line-height: 0.98; }
+.auth-visual-copy p { max-width: 440px; margin: 18px 0 0; color: rgb(255 255 255 / 85%); font-size: 1.125rem; line-height: 1.6; }
+.auth-panel { display: grid; min-height: 100svh; align-content: center; justify-items: center; padding: 40px clamp(24px, 6vw, 88px); }
+.auth-panel-inner { width: min(100%, 420px); }
+.auth-home-link { display: inline-flex; align-items: center; gap: 10px; margin-bottom: clamp(42px, 8vh, 88px); color: var(--foreground); font-size: 1.1rem; font-weight: 750; letter-spacing: -0.04em; text-decoration: none; }
+.auth-home-link .brand-mark { color: var(--primary-foreground); }
+.auth-eyebrow { margin: 0 0 10px; color: var(--primary); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.auth-title { margin: 0; color: var(--foreground); font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.055em; line-height: 1.05; }
+.auth-intro { margin: 12px 0 28px; color: var(--muted-foreground); font-size: 1rem; line-height: 1.6; }
+.auth-form { display: grid; gap: 18px; }
+.auth-field { display: grid; gap: 8px; color: var(--foreground); font-size: 0.9rem; font-weight: 600; }
+.auth-input { width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid var(--border); border-radius: 8px; color: var(--foreground); background: var(--card); font: inherit; font-size: 1rem; }
+.auth-input::placeholder { color: #64748b; }
+.auth-input:focus-visible { border-color: var(--ring); outline: 3px solid rgb(15 118 110 / 20%); outline-offset: 1px; }
+.auth-submit { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; margin-top: 4px; padding: 0 18px; border: 1px solid var(--primary); border-radius: 8px; color: var(--primary-foreground); background: var(--primary); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background-color 160ms ease, transform 160ms ease; }
+.auth-submit:hover:not(:disabled) { background: #115e59; transform: translateY(-1px); }
+.auth-submit:disabled { cursor: progress; opacity: 0.72; }
+.auth-feedback { margin: 0; padding: 12px 14px; border: 1px solid var(--destructive); border-radius: 8px; color: var(--destructive); background: #fff7f7; font-size: 0.9rem; line-height: 1.5; }
+.auth-switch { margin: 22px 0 0; color: var(--muted-foreground); font-size: 0.95rem; text-align: center; }
+.auth-switch a { color: var(--primary); font-weight: 700; text-underline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-visual { display: none; }
+  .auth-panel { min-height: 100svh; padding: 28px 24px 40px; }
+  .auth-home-link { margin-bottom: clamp(44px, 9vh, 72px); }
+}
+
+@media (max-width: 390px) {
+  .auth-panel { padding-right: 20px; padding-left: 20px; }
+  .auth-title { font-size: 2rem; }
+}
+
 @keyframes skeleton-pulse { from { opacity: 0.45; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
