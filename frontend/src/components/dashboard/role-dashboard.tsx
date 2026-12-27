@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { ShieldAlert } from "lucide-react";
+import { CircleDashed, Home, LayoutDashboard, UserRound } from "lucide-react";
+import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import { LoadingSkeleton } from "@/components/ui/state-feedback";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -49,6 +50,13 @@ export function RoleDashboard({
   const { data: session, isPending } = authClient.useSession();
   const role = session?.user.role as DashboardRole | null | undefined;
   const canView = role ? allowedRoles.includes(role) : false;
+  const displayName = session?.user.name?.trim() || session?.user.email || "Your account";
+  const initials = displayName
+    .split(/[\s@._-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("") || "U";
 
   useEffect(() => {
     if (isPending) return;
@@ -66,27 +74,71 @@ export function RoleDashboard({
   return (
     <main className={styles.page}>
       <SiteHeader variant="dashboard" />
+      <div className={styles.workspace}>
+        <aside className={styles.sidebar} aria-label="Dashboard navigation">
+          <div className={styles.sidebarHeading}>
+            <span className={styles.sidebarEyebrow}>Workspace</span>
+            <strong>{eyebrow}</strong>
+          </div>
+          <nav className={styles.navigation} aria-label="Workspace pages">
+            <Link className={`${styles.navLink} ${styles.navLinkActive}`} href={role ? roleHome[role] : "/"} aria-current="page">
+              <LayoutDashboard size={18} aria-hidden="true" /> Overview
+            </Link>
+            <Link className={styles.navLink} href="/">
+              <Home size={18} aria-hidden="true" /> Park home
+            </Link>
+            <Link className={styles.navLink} href="/profile">
+              <UserRound size={18} aria-hidden="true" /> My profile
+            </Link>
+          </nav>
+          <div className={styles.sidebarIdentity}>
+            <span className={styles.identityAvatar} aria-hidden="true">{initials}</span>
+            <span className={styles.identityCopy}>
+              <strong>{displayName}</strong>
+              <span>{session.user.email}</span>
+            </span>
+          </div>
+        </aside>
 
-      <section className={styles.intro} aria-labelledby="dashboard-title">
-        <p className={styles.eyebrow}>{eyebrow}</p>
-        <h1 id="dashboard-title">{title}</h1>
-        <p className={styles.description}>{description}</p>
-      </section>
+        <section className={styles.content} aria-labelledby="dashboard-title">
+          <div className={styles.breadcrumb}><span>Workspace</span><span aria-hidden="true">/</span><strong>Overview</strong></div>
+          <header className={styles.intro}>
+            <div>
+              <p className={styles.eyebrow}>{eyebrow}</p>
+              <h1 id="dashboard-title">{title}</h1>
+              <p className={styles.description}>{description}</p>
+            </div>
+            <span className={styles.roleBadge}>{role?.replaceAll("_", " ")}</span>
+          </header>
 
-      <div className={styles.notice} role="status">
-        <ShieldAlert size={19} aria-hidden="true" />
-        <p>Dashboard data and actions will appear after their approved backend services are connected. No sample or placeholder business data is shown.</p>
+          <div className={styles.connectionNotice} role="status">
+            <span className={styles.noticeIcon}><CircleDashed size={18} aria-hidden="true" /></span>
+            <div>
+              <strong>Dashboard data is not connected yet</strong>
+              <p>Workspace sections are ready. Live records and actions will appear when their backend services are connected.</p>
+            </div>
+          </div>
+
+          <section className={styles.section} aria-label={`${title} areas`}>
+            <div className={styles.sectionHeading}>
+              <div><h2>Workspace areas</h2><p>Tools available in this workspace</p></div>
+            </div>
+            <div className={styles.grid}>
+              {sections.map((section) => (
+                <article className={styles.card} key={section.title}>
+                  <span className={styles.cardIcon} aria-hidden="true"><CircleDashed size={20} /></span>
+                  <h3>{section.title}</h3>
+                  <p>{section.description}</p>
+                  <div className={styles.cardFooter}>
+                    <span className={styles.statusDot} aria-hidden="true" />
+                    <span>Data connection pending</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        </section>
       </div>
-
-      <section className={styles.grid} aria-label={`${title} areas`}>
-        {sections.map((section) => (
-          <article className={styles.card} key={section.title}>
-            <h2>{section.title}</h2>
-            <p>{section.description}</p>
-            <span className={styles.status}>Service connection pending</span>
-          </article>
-        ))}
-      </section>
     </main>
   );
 }

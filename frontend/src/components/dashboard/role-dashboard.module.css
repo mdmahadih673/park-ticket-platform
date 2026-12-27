@@ -1,22 +1,45 @@
-.page { min-height: 100svh; padding: clamp(24px, 5vw, 64px); color: var(--foreground); background: var(--background); }
+.page { min-height: 100svh; color: var(--foreground); background: #f3f6fa; }
 .loading { display: grid; min-height: 100svh; place-items: center; padding: 24px; background: var(--background); }
-.header { display: flex; width: min(100%, 1120px); align-items: center; justify-content: space-between; margin: 0 auto; }
-.back { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: 14px; text-decoration: none; }
-.back:hover { color: var(--primary); }
-.brand { display: inline-flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 750; letter-spacing: -0.045em; }
-.brandMark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px 11px 11px 4px; color: var(--primary-foreground); background: var(--primary); }
-.brandDot { color: var(--primary); }
-.intro { width: min(100%, 1120px); margin: clamp(52px, 9vw, 104px) auto 0; }
-.eyebrow { margin: 0 0 12px; color: var(--primary); font-size: 12px; font-weight: 750; letter-spacing: 0.14em; text-transform: uppercase; }
-.intro h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.2rem); letter-spacing: -0.06em; line-height: 1; }
-.description { max-width: 680px; margin: 18px 0 0; color: var(--muted-foreground); font-size: 17px; line-height: 1.65; }
-.notice { display: flex; width: min(100%, 1120px); align-items: flex-start; gap: 12px; margin: 32px auto 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; color: var(--foreground); background: var(--card); }
-.notice svg { flex: 0 0 auto; margin-top: 2px; color: var(--primary); }
-.notice p { margin: 0; color: var(--muted-foreground); font-size: 14px; line-height: 1.55; }
-.grid { display: grid; width: min(100%, 1120px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px auto 0; }
-.card { display: flex; min-height: 190px; flex-direction: column; align-items: flex-start; padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
-.card h2 { margin: 0; font-size: 18px; letter-spacing: -0.025em; }
-.card p { margin: 9px 0 20px; color: var(--muted-foreground); font-size: 14px; line-height: 1.55; }
-.status { margin-top: auto; padding: 6px 9px; border-radius: 999px; color: var(--muted-foreground); background: var(--background); font-size: 11px; font-weight: 650; }
-@media (max-width: 800px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .page { padding: 20px; } .intro { margin-top: 60px; } .description { font-size: 15px; } .grid { grid-template-columns: 1fr; gap: 12px; } .card { min-height: 160px; padding: 18px; } }
+.workspace { display: grid; width: min(calc(100% - 48px), 1400px); min-height: calc(100svh - 102px); grid-template-columns: 248px minmax(0, 1fr); gap: 24px; margin: 8px auto 0; padding-bottom: 32px; }
+.sidebar { display: flex; min-height: 620px; flex-direction: column; padding: 20px 14px; border: 1px solid #e2e8f0; border-radius: 16px; background: var(--card); }
+.sidebarHeading { display: grid; gap: 7px; padding: 7px 10px 21px; border-bottom: 1px solid var(--border); }
+.sidebarEyebrow { color: var(--muted-foreground); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.sidebarHeading strong { color: var(--foreground); font-size: 14px; font-weight: 650; }
+.navigation { display: grid; gap: 5px; margin-top: 18px; }
+.navLink { display: flex; min-height: 44px; align-items: center; gap: 11px; padding: 0 11px; border-radius: 9px; color: var(--muted-foreground); font-size: 14px; font-weight: 550; text-decoration: none; transition: background-color 140ms ease, color 140ms ease; }
+.navLink:hover { color: var(--foreground); background: #f1f5f9; }
+.navLinkActive { color: var(--primary); background: #e9f5f3; font-weight: 700; }
+.navLinkActive:hover { color: var(--primary); background: #e9f5f3; }
+.sidebarIdentity { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 15px 7px 3px; border-top: 1px solid var(--border); }
+.identityAvatar { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid #b9ded9; border-radius: 50%; color: var(--primary); background: #e9f5f3; font-size: 12px; font-weight: 750; }
+.identityCopy { display: grid; min-width: 0; gap: 3px; }
+.identityCopy strong, .identityCopy span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.identityCopy strong { color: var(--foreground); font-size: 12px; font-weight: 650; }
+.identityCopy span { color: var(--muted-foreground); font-size: 11px; }
+.content { min-width: 0; padding: 18px 12px 12px; }
+.breadcrumb { display: flex; align-items: center; gap: 9px; color: #64748b; font-size: 12px; }
+.breadcrumb strong { color: var(--foreground); font-weight: 650; }
+.intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-top: 34px; }
+.eyebrow { margin: 0 0 10px; color: var(--primary); font-size: 11px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+.intro h1 { margin: 0; color: var(--foreground); font-size: clamp(2.35rem, 4.2vw, 3.5rem); font-weight: 600; letter-spacing: -.065em; line-height: 1.02; }
+.description { max-width: 650px; margin: 13px 0 0; color: var(--muted-foreground); font-size: 15px; line-height: 1.6; }
+.roleBadge { flex: 0 0 auto; padding: 8px 11px; border: 1px solid #dbe5ef; border-radius: 999px; color: #334155; background: white; font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.connectionNotice { display: flex; align-items: flex-start; gap: 12px; margin-top: 26px; padding: 16px 18px; border: 1px solid #dce5ef; border-radius: 12px; background: var(--card); }
+.noticeIcon { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 9px; color: var(--primary); background: #e9f5f3; }
+.connectionNotice strong { display: block; margin-top: 1px; color: var(--foreground); font-size: 13px; font-weight: 700; }
+.connectionNotice p { margin: 4px 0 0; color: var(--muted-foreground); font-size: 12px; line-height: 1.5; }
+.section { margin-top: 31px; }
+.sectionHeading { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 14px; }
+.sectionHeading h2 { margin: 0; color: var(--foreground); font-size: 17px; font-weight: 700; letter-spacing: -.025em; }
+.sectionHeading p { margin: 4px 0 0; color: var(--muted-foreground); font-size: 12px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.card { display: flex; min-height: 204px; flex-direction: column; align-items: flex-start; padding: 19px; border: 1px solid #e1e8f0; border-radius: 13px; background: var(--card); box-shadow: 0 2px 7px rgb(15 23 42 / 3%); }
+.cardIcon { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #d8ebe8; border-radius: 11px; color: var(--primary); background: #eff8f6; }
+.card h3 { margin: 15px 0 0; color: var(--foreground); font-size: 15px; font-weight: 700; letter-spacing: -.02em; }
+.card p { margin: 7px 0 15px; color: var(--muted-foreground); font-size: 12px; line-height: 1.5; }
+.cardFooter { display: flex; align-items: center; gap: 7px; margin-top: auto; color: #64748b; font-size: 10px; font-weight: 650; }
+.statusDot { width: 7px; height: 7px; border-radius: 50%; background: #d97706; }
+@media (max-width: 1040px) { .workspace { grid-template-columns: 210px minmax(0, 1fr); gap: 18px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .workspace { display: block; width: min(calc(100% - 32px), 600px); margin-top: 0; } .sidebar { min-height: 0; padding: 10px; } .sidebarHeading, .sidebarIdentity { display: none; } .navigation { display: flex; gap: 6px; margin: 0; overflow-x: auto; scrollbar-width: thin; } .navLink { flex: 0 0 auto; min-height: 42px; } .content { padding: 25px 0 0; } .intro { align-items: flex-start; margin-top: 26px; } .roleBadge { margin-top: 3px; } }
+@media (max-width: 520px) { .workspace { width: calc(100% - 28px); } .intro { display: block; } .roleBadge { display: inline-flex; margin-top: 12px; } .connectionNotice { margin-top: 20px; padding: 13px; } .grid { grid-template-columns: 1fr; gap: 10px; } .card { min-height: 170px; padding: 17px; } .section { margin-top: 26px; } }
+@media (prefers-reduced-motion: reduce) { .navLink { transition: none; } }
