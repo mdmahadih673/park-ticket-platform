@@ -37,7 +37,7 @@ export const errorHandler: ErrorRequestHandler = (err: unknown, _req, res, _next
         : "Request failed.";
 
   if (status >= 500) {
-    console.error("[backend] Unhandled error:", err);
+    console.error(`[backend] Request failed with status ${status} and code ${code}.`);
   }
 
   return sendApiError(res, status, code, message);
