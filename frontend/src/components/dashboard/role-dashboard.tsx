@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Leaf, ShieldAlert } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { LoadingSkeleton } from "@/components/ui/state-feedback";
+import { SiteHeader } from "@/components/layout/site-header";
 import styles from "./role-dashboard.module.css";
 
 export type DashboardRole =
@@ -65,15 +65,7 @@ export function RoleDashboard({
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.back} href="/" aria-label="Back to Parkside home">
-          <ArrowLeft size={17} aria-hidden="true" /> Parkside
-        </Link>
-        <div className={styles.brand} aria-hidden="true">
-          <span className={styles.brandMark}><Leaf size={19} strokeWidth={2.1} /></span>
-          <span>Parkside<span className={styles.brandDot}>.</span></span>
-        </div>
-      </header>
+      <SiteHeader variant="dashboard" />
 
       <section className={styles.intro} aria-labelledby="dashboard-title">
         <p className={styles.eyebrow}>{eyebrow}</p>

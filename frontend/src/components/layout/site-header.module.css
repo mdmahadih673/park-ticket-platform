@@ -1,0 +1,39 @@
+.accountActions { display: flex; align-items: center; gap: 20px; }
+.accountActionsSignedIn { gap: 14px; }
+.loginLink { color: var(--foreground); font-size: 14px; font-weight: 550; text-decoration: none; }
+.loginLink:hover { color: var(--primary); }
+.signupButton { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 0 18px; border: 1px solid var(--primary); border-radius: 8px; color: var(--primary); font-size: 14px; font-weight: 650; text-decoration: none; }
+.signupButton:hover { color: var(--primary-foreground); background: var(--primary); }
+.accountMenu { position: relative; }
+.accountMenuTrigger { display: inline-flex; min-height: 44px; align-items: center; gap: 9px; list-style: none; color: var(--foreground); cursor: pointer; }
+.accountMenuTrigger::-webkit-details-marker { display: none; }
+.accountMenuTrigger:hover { color: var(--primary); }
+.accountProfileName { max-width: 150px; overflow: hidden; font-size: 14px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.accountAvatar { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid rgb(15 118 110 / 20%); border-radius: 50%; color: var(--primary); background: #e6f4f1; font-size: 13px; font-weight: 750; }
+.accountMenuChevron { color: var(--muted-foreground); transition: transform 160ms ease; }
+.accountMenu[open] .accountMenuChevron { transform: rotate(180deg); }
+.accountDropdown { position: absolute; z-index: 10; top: calc(100% + 10px); right: 0; display: grid; width: min(260px, calc(100vw - 32px)); gap: 3px; padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: 0 16px 36px rgb(15 23 42 / 14%); }
+.accountDropdownIdentity { display: grid; gap: 2px; padding: 9px 10px 12px; border-bottom: 1px solid var(--border); }
+.accountDropdownIdentity strong { overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.accountDropdownIdentity span { overflow: hidden; color: var(--muted-foreground); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.accountDropdown > a, .accountDropdown > button { display: flex; min-height: 44px; align-items: center; padding: 0 10px; border: 0; border-radius: 7px; color: var(--foreground); background: transparent; font: inherit; font-size: 14px; text-align: left; text-decoration: none; cursor: pointer; }
+.accountDropdown > a:hover, .accountDropdown > button:hover { color: var(--primary); background: var(--background); }
+.accountLoading { display: block; width: 108px; height: 40px; border-radius: 8px; background: var(--muted); animation: accountPulse 1400ms ease-in-out infinite alternate; }
+@keyframes accountPulse { from { opacity: 0.45; } to { opacity: 1; } }
+@media (max-width: 700px) { .accountActions:not(.accountActionsMobile):not(.dashboardActions) { display: none; } }
+.accountActionsMobile { display: grid; width: 100%; gap: 0; }
+.accountActionsMobile .accountMenu { width: 100%; }
+.accountActionsMobile .accountMenuTrigger { width: 100%; padding: 0 12px; border-radius: 7px; }
+.accountActionsMobile .accountMenuTrigger:hover { background: var(--background); }
+.accountActionsMobile .accountProfileName { flex: 1; max-width: none; text-align: left; }
+.accountActionsMobile .accountDropdown { position: static; width: 100%; margin: 3px 0 4px; border: 0; background: transparent; box-shadow: none; }
+.accountActionsMobile .accountDropdownIdentity { padding-left: 10px; }
+.dashboardHeader { display: flex; width: min(calc(100% - 48px), 1120px); min-height: 64px; align-items: center; justify-content: space-between; margin: 0 auto; }
+.dashboardBrand { display: inline-flex; align-items: center; gap: 9px; color: var(--foreground); font-size: 18px; font-weight: 750; letter-spacing: -0.045em; text-decoration: none; }
+.dashboardBrandMark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px 11px 11px 4px; color: var(--primary-foreground); background: var(--primary); }
+.dashboardHeader .accountActions { display: flex; }
+.dashboardActions { display: flex; }
+.dashboardHeader .accountActionsMobile { display: grid; }
+.brandDot { color: var(--primary); }
+@media (max-width: 560px) { .dashboardHeader { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .accountLoading { animation: none; } .accountMenuChevron { transition: none; } }
