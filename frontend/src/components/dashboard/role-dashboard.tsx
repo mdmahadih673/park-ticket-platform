@@ -35,6 +35,7 @@ type RoleDashboardProps = {
   sections: DashboardSection[];
   navigationItems?: DashboardNavigationItem[];
   activeHref?: string;
+  previewRole?: DashboardRole;
 };
 
 const roleHome: Record<DashboardRole, string> = {
@@ -54,10 +55,12 @@ export function RoleDashboard({
   sections,
   navigationItems,
   activeHref,
+  previewRole,
 }: RoleDashboardProps) {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
-  const role = session?.user.role as DashboardRole | null | undefined;
+  const isDeveloperPreview = process.env.NODE_ENV === "development" && previewRole !== undefined;
+  const role = isDeveloperPreview ? previewRole : session?.user.role as DashboardRole | null | undefined;
   const canView = role ? allowedRoles.includes(role) : false;
   const displayName = session?.user.name?.trim() || session?.user.email || "Your account";
   const initials = displayName
@@ -71,15 +74,15 @@ export function RoleDashboard({
     : []);
 
   useEffect(() => {
-    if (isPending) return;
+    if (isDeveloperPreview || isPending) return;
     if (!session) {
       router.replace("/login");
       return;
     }
     if (role && !canView) router.replace(roleHome[role] ?? "/");
-  }, [canView, isPending, role, router, session]);
+  }, [canView, isDeveloperPreview, isPending, role, router, session]);
 
-  if (isPending || !session || !canView) {
+  if (!isDeveloperPreview && (isPending || !session || !canView)) {
     return <main className={styles.loading}><LoadingSkeleton label="Loading your dashboard" /></main>;
   }
 
@@ -116,13 +119,22 @@ export function RoleDashboard({
               <UserRound size={17} aria-hidden="true" /> My profile
             </Link>
           </div>
-          <div className={styles.sidebarIdentity}>
-            <span className={styles.identityAvatar} aria-hidden="true">{initials}</span>
-            <span className={styles.identityCopy}>
-              <strong>{displayName}</strong>
-              <span>{session.user.email}</span>
-            </span>
-          </div>
+          {isDeveloperPreview ? (
+            <div className={styles.sidebarIdentity}>
+              <span className={styles.identityCopy}>
+                <strong>Developer preview</strong>
+                <span>No account signed in</span>
+              </span>
+            </div>
+          ) : (
+            <div className={styles.sidebarIdentity}>
+              <span className={styles.identityAvatar} aria-hidden="true">{initials}</span>
+              <span className={styles.identityCopy}>
+                <strong>{displayName}</strong>
+                <span>{session?.user.email}</span>
+              </span>
+            </div>
+          )}
         </aside>
 
         <section className={styles.content} aria-labelledby="dashboard-title">
@@ -135,6 +147,12 @@ export function RoleDashboard({
             </div>
             <span className={styles.roleBadge}>{role?.replaceAll("_", " ")}</span>
           </header>
+
+          {isDeveloperPreview && (
+            <p className={styles.connectionNotice} role="status">
+              Developer preview only. No login session or permissions are granted.
+            </p>
+          )}
 
           <div className={styles.connectionNotice} role="status">
             <span className={styles.noticeIcon}><CircleDashed size={18} aria-hidden="true" /></span>

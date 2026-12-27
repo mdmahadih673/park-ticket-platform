@@ -1,0 +1,8 @@
+.preview { margin-top: 24px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.previewLabel { margin: 0; color: var(--primary); font-size: 11px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.preview h3 { margin: 6px 0 0; color: var(--foreground); font-size: 15px; }
+.previewNote { margin: 5px 0 12px; color: var(--muted-foreground); font-size: 12px; line-height: 1.5; }
+.previewLinks { display: flex; flex-wrap: wrap; gap: 7px; }
+.previewLink { display: inline-flex; min-height: 36px; align-items: center; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; color: var(--foreground); background: var(--background); font-size: 12px; font-weight: 650; text-decoration: none; }
+.previewLink:hover { border-color: var(--primary); color: var(--primary); }
+.previewLink:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }

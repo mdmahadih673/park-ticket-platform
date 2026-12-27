@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Leaf } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import styles from "./auth-form.module.css";
 
 type AuthFormProps = {
   mode: "login" | "register";
@@ -125,6 +126,28 @@ export function AuthForm({ mode }: AuthFormProps) {
                   : "Sign in"}
             </button>
           </form>
+
+          {!isRegister && process.env.NODE_ENV === "development" && (
+            <section className={styles.preview} aria-labelledby="dashboard-preview-title">
+              <p className={styles.previewLabel}>Developer tools</p>
+              <h3 id="dashboard-preview-title">Preview a dashboard</h3>
+              <p className={styles.previewNote}>Visual preview only. This does not sign you in or grant permissions.</p>
+              <div className={styles.previewLinks}>
+                {[
+                  ["Customer", "CUSTOMER"],
+                  ["Park Staff", "PARK_STAFF"],
+                  ["Shop Owner", "SHOP_OWNER"],
+                  ["Entertainment Operator", "ENTERTAINMENT_OPERATOR"],
+                  ["Park Manager", "PRIMARY_PARK_MANAGER"],
+                  ["Super Admin", "SUPER_ADMIN"],
+                ].map(([label, role]) => (
+                  <Link className={styles.previewLink} href={`/dev/preview/${role}`} key={role}>
+                    {label}
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
           <p className="auth-switch">
             {isRegister ? "Already have an account? " : "New to Parkside? "}
