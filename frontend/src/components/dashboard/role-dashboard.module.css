@@ -1,0 +1,22 @@
+.page { min-height: 100svh; padding: clamp(24px, 5vw, 64px); color: var(--foreground); background: var(--background); }
+.loading { display: grid; min-height: 100svh; place-items: center; padding: 24px; background: var(--background); }
+.header { display: flex; width: min(100%, 1120px); align-items: center; justify-content: space-between; margin: 0 auto; }
+.back { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; color: var(--muted-foreground); font-size: 14px; text-decoration: none; }
+.back:hover { color: var(--primary); }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 750; letter-spacing: -0.045em; }
+.brandMark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px 11px 11px 4px; color: var(--primary-foreground); background: var(--primary); }
+.brandDot { color: var(--primary); }
+.intro { width: min(100%, 1120px); margin: clamp(52px, 9vw, 104px) auto 0; }
+.eyebrow { margin: 0 0 12px; color: var(--primary); font-size: 12px; font-weight: 750; letter-spacing: 0.14em; text-transform: uppercase; }
+.intro h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.2rem); letter-spacing: -0.06em; line-height: 1; }
+.description { max-width: 680px; margin: 18px 0 0; color: var(--muted-foreground); font-size: 17px; line-height: 1.65; }
+.notice { display: flex; width: min(100%, 1120px); align-items: flex-start; gap: 12px; margin: 32px auto 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; color: var(--foreground); background: var(--card); }
+.notice svg { flex: 0 0 auto; margin-top: 2px; color: var(--primary); }
+.notice p { margin: 0; color: var(--muted-foreground); font-size: 14px; line-height: 1.55; }
+.grid { display: grid; width: min(100%, 1120px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px auto 0; }
+.card { display: flex; min-height: 190px; flex-direction: column; align-items: flex-start; padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+.card h2 { margin: 0; font-size: 18px; letter-spacing: -0.025em; }
+.card p { margin: 9px 0 20px; color: var(--muted-foreground); font-size: 14px; line-height: 1.55; }
+.status { margin-top: auto; padding: 6px 9px; border-radius: 999px; color: var(--muted-foreground); background: var(--background); font-size: 11px; font-weight: 650; }
+@media (max-width: 800px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .page { padding: 20px; } .intro { margin-top: 60px; } .description { font-size: 15px; } .grid { grid-template-columns: 1fr; gap: 12px; } .card { min-height: 160px; padding: 18px; } }
