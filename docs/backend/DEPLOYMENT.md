@@ -6,7 +6,7 @@
 
 Deploy the repository as two independent Vercel projects:
 
-1. **Frontend project:** project root is the repository root and uses the root `vercel.json` Next.js framework configuration.
+1. **Frontend project:** project root is `frontend/` and uses `frontend/vercel.json` for the Next.js framework configuration.
 2. **Backend project:** project root is `backend/`; its `vercel.json` rewrites requests to `api/index.ts`, the TypeScript Express serverless entry point.
 
 Set the frontend's server-only `BACKEND_API_URL` to the backend deployment origin. Browser requests use the Next.js `/api/backend/*` proxy; the browser should not be configured to call the backend deployment directly. Keep frontend and backend environment variables scoped to their owning project and environment (development, preview, production).
