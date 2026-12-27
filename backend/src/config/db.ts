@@ -1,22 +1,33 @@
-import { MongoClient } from 'mongodb';
-import 'dotenv/config'
+import { MongoClient } from "mongodb";
+import { getBackendEnv } from "./env.js";
 
-const mongoUri = process.env.MONGODB_URI as string;
-const client = new MongoClient(mongoUri);
+const env = getBackendEnv();
+const client = new MongoClient(env.MONGODB_URI);
+let connectionPromise: Promise<MongoClient> | null = null;
 
-export async function connectToMongoDB() {
-  try {
-    await client.connect();
-    console.log("You successfully connected to MongoDB!");
-    return client;
-  } catch (err) {
-    console.dir(err);
+export function connectToMongoDB(): Promise<MongoClient> {
+  if (!connectionPromise) {
+    connectionPromise = client.connect().catch(() => {
+      connectionPromise = null;
+      throw new Error("MongoDB connection is unavailable.");
+    });
   }
-}
- 
-export const db = client.db(process.env.MONGODB_DB_NAME);
 
-// Call this only when your application terminates
+  return connectionPromise;
+}
+
+export const db = client.db(env.MONGODB_DB_NAME);
+
 export async function disconnectFromMongoDB() {
-  await client.close();
+  const activeConnection = connectionPromise;
+  if (!activeConnection) {
+    return;
+  }
+
+  try {
+    await activeConnection;
+  } finally {
+    await client.close();
+    connectionPromise = null;
+  }
 }
