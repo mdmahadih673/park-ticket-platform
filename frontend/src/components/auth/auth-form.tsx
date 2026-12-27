@@ -9,15 +9,33 @@ import styles from "./auth-form.module.css";
 
 type AuthFormProps = {
   mode: "login" | "register";
+  demoAccounts?: DemoAccount[];
 };
 
-export function AuthForm({ mode }: AuthFormProps) {
+export type DemoAccount = {
+  role: string;
+  label: string;
+  email: string;
+  password: string;
+};
+
+const dashboardByRole: Record<string, string> = {
+  CUSTOMER: "/my-bookings",
+  PARK_STAFF: "/staff/gate",
+  SHOP_OWNER: "/operator",
+  ENTERTAINMENT_OPERATOR: "/operator",
+  PRIMARY_PARK_MANAGER: "/manager",
+  SUPER_ADMIN: "/admin",
+};
+
+export function AuthForm({ mode, demoAccounts = [] }: AuthFormProps) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [selectedDemo, setSelectedDemo] = useState<string | null>(null);
   const isRegister = mode === "register";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -39,7 +57,8 @@ export function AuthForm({ mode }: AuthFormProps) {
         return;
       }
 
-      router.replace("/");
+      const role = result.data?.user.role;
+      router.replace(isRegister ? "/" : dashboardByRole[role ?? ""] ?? "/");
       router.refresh();
     } catch {
       setError("The service is unavailable right now. Please try again in a moment.");
@@ -128,10 +147,40 @@ export function AuthForm({ mode }: AuthFormProps) {
           </form>
 
           {!isRegister && process.env.NODE_ENV === "development" && (
-            <section className={styles.preview} aria-labelledby="dashboard-preview-title">
+            <>
+            <section className={styles.preview} aria-labelledby="demo-accounts-title">
               <p className={styles.previewLabel}>Developer tools</p>
-              <h3 id="dashboard-preview-title">Preview a dashboard</h3>
-              <p className={styles.previewNote}>Visual preview only. This does not sign you in or grant permissions.</p>
+              <h3 id="demo-accounts-title">Demo Accounts</h3>
+              <p className={styles.previewNote}>Choose a role to fill its demo email and password. Then click Sign in.</p>
+              <div className={styles.previewLinks}>
+                {demoAccounts.map((account) => (
+                  <button
+                    className={styles.previewLink}
+                    key={account.role}
+                    onClick={() => {
+                      setEmail(account.email);
+                      setPassword(account.password);
+                      setError(null);
+                      setSelectedDemo(account.label);
+                    }}
+                    type="button"
+                  >
+                    {account.label}
+                  </button>
+                ))}
+                <button className={styles.previewLink} disabled type="button" title="Additional Manager is not a separate role in the current role catalog.">
+                  Additional Manager
+                </button>
+              </div>
+              {demoAccounts.length === 0 && <p className={styles.previewNote} role="status">No demo credentials are configured in this development environment.</p>}
+              {selectedDemo && <p className={styles.selectedDemo} role="status">{selectedDemo} credentials filled. Click Sign in to authenticate.</p>}
+              <p className={styles.previewNote}>Additional Manager is not a separate role yet; no demo login is available for it.</p>
+            </section>
+
+            <section className={styles.preview} aria-labelledby="dashboard-preview-title">
+              <p className={styles.previewLabel}>Visual only</p>
+              <h3 id="dashboard-preview-title">Dashboard previews</h3>
+              <p className={styles.previewNote}>Open a dashboard layout without signing in or granting permissions.</p>
               <div className={styles.previewLinks}>
                 {[
                   ["Customer", "CUSTOMER"],
@@ -147,6 +196,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                 ))}
               </div>
             </section>
+            </>
           )}
 
           <p className="auth-switch">
