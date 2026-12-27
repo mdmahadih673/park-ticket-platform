@@ -88,6 +88,16 @@ body {
 .hero-edge { position: absolute; right: -100px; bottom: -135px; width: 260px; height: 260px; border: 1px solid var(--border); border-radius: 50%; pointer-events: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 :where(a, button, summary):focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
+.state-message { display: grid; gap: 8px; padding: 20px; border: 1px solid var(--border); border-radius: 12px; color: var(--foreground); background: var(--card); }
+.state-message__title, .state-message__description { margin: 0; }
+.state-message__title { font-size: 16px; font-weight: 650; line-height: 1.4; }
+.state-message__description { color: var(--muted-foreground); font-size: 14px; line-height: 1.6; }
+.state-message--error { border-color: var(--destructive); }
+.state-message--error .state-message__title { color: var(--destructive); }
+.state-message--loading { gap: 10px; }
+.state-skeleton { display: block; height: 12px; border-radius: 999px; background: var(--muted); animation: skeleton-pulse 1400ms ease-in-out infinite alternate; }
+.state-skeleton--long { width: min(100%, 280px); }
+.state-skeleton--short { width: min(68%, 190px); }
 
 @media (max-width: 900px) {
   .nav-shell, .hero { width: min(100% - 48px, 720px); }
@@ -119,6 +129,8 @@ body {
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 8px; }
   .hero-visual { min-height: 330px; }
 }
+
+@keyframes skeleton-pulse { from { opacity: 0.45; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
