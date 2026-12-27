@@ -2,12 +2,12 @@ import { MongoClient } from "mongodb";
 import { getBackendEnv } from "./env.js";
 
 const env = getBackendEnv();
-const client = new MongoClient(env.MONGODB_URI);
+export const mongoClient = new MongoClient(env.MONGODB_URI);
 let connectionPromise: Promise<MongoClient> | null = null;
 
 export function connectToMongoDB(): Promise<MongoClient> {
   if (!connectionPromise) {
-    connectionPromise = client.connect().catch(() => {
+    connectionPromise = mongoClient.connect().catch(() => {
       connectionPromise = null;
       throw new Error("MongoDB connection is unavailable.");
     });
@@ -16,7 +16,7 @@ export function connectToMongoDB(): Promise<MongoClient> {
   return connectionPromise;
 }
 
-export const db = client.db(env.MONGODB_DB_NAME);
+export const db = mongoClient.db(env.MONGODB_DB_NAME);
 
 export async function disconnectFromMongoDB() {
   const activeConnection = connectionPromise;
@@ -27,7 +27,7 @@ export async function disconnectFromMongoDB() {
   try {
     await activeConnection;
   } finally {
-    await client.close();
+    await mongoClient.close();
     connectionPromise = null;
   }
 }
