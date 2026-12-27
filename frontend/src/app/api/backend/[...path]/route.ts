@@ -7,6 +7,7 @@ const FORWARDED_REQUEST_HEADERS = [
   "authorization",
   "content-type",
   "cookie",
+  "origin",
   "idempotency-key",
   "user-agent",
   "x-forwarded-for",
