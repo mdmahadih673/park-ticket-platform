@@ -7,6 +7,13 @@ export default function ManagerOperatorsPlaceholderPage() {
       eyebrow="Park management"
       title="Independent operators"
       description="This page is reserved for the documented operator review and park-level oversight workspace."
+      navigationItems={[
+        { label: "Overview", href: "/manager" },
+        { label: "Capacity and entry", href: "/manager/capacity" },
+        { label: "Operators", href: "/manager/operators" },
+        { label: "Park Staff", href: "/manager/staff" },
+      ]}
+      activeHref="/manager/operators"
     />
   );
 }

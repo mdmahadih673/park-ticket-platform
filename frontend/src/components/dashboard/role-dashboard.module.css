@@ -6,10 +6,14 @@
 .sidebarEyebrow { color: #cbd5e1; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .sidebarHeading strong { color: #fff; font-size: 14px; font-weight: 650; }
 .navigation { display: grid; gap: 5px; margin-top: 18px; }
+.navBullet { width: 7px; height: 7px; flex: 0 0 auto; margin-left: 5px; border: 1px solid #94a3b8; border-radius: 50%; }
 .navLink { display: flex; min-height: 44px; align-items: center; gap: 11px; padding: 0 11px; border-radius: 9px; color: #cbd5e1; font-size: 14px; font-weight: 550; text-decoration: none; transition: background-color 140ms ease, color 140ms ease; }
 .navLink:hover { color: #fff; background: rgb(255 255 255 / 10%); }
 .navLinkActive { border-left: 3px solid var(--booking-accent); color: #fff; background: rgb(255 255 255 / 13%); font-weight: 700; }
 .navLinkActive:hover { color: #fff; background: rgb(255 255 255 / 16%); }
+.sidebarLinks { display: grid; gap: 4px; margin-top: 16px; padding-top: 13px; border-top: 1px solid rgb(255 255 255 / 17%); }
+.sidebarLink { display: flex; min-height: 42px; align-items: center; gap: 10px; padding: 0 11px; border-radius: 9px; color: #cbd5e1; font-size: 13px; text-decoration: none; }
+.sidebarLink:hover { color: #fff; background: rgb(255 255 255 / 10%); }
 .sidebarIdentity { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 15px 7px 3px; border-top: 1px solid rgb(255 255 255 / 17%); }
 .identityAvatar { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid rgb(255 255 255 / 35%); border-radius: 50%; color: var(--primary); background: #fff; font-size: 12px; font-weight: 750; }
 .identityCopy { display: grid; min-width: 0; gap: 3px; }
@@ -40,6 +44,6 @@
 .cardFooter { display: flex; align-items: center; gap: 7px; margin-top: auto; color: #64748b; font-size: 10px; font-weight: 650; }
 .statusDot { width: 7px; height: 7px; border-radius: 50%; background: var(--booking-accent); }
 @media (max-width: 1040px) { .workspace { grid-template-columns: 210px minmax(0, 1fr); gap: 18px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 720px) { .workspace { display: block; width: min(calc(100% - 32px), 600px); margin-top: 0; } .sidebar { min-height: 0; padding: 10px; } .sidebarHeading, .sidebarIdentity { display: none; } .navigation { display: flex; gap: 6px; margin: 0; overflow-x: auto; scrollbar-width: thin; } .navLink { flex: 0 0 auto; min-height: 42px; } .content { padding: 25px 0 0; } .intro { align-items: flex-start; margin-top: 26px; } .roleBadge { margin-top: 3px; } }
+@media (max-width: 720px) { .workspace { display: block; width: min(calc(100% - 32px), 600px); margin-top: 0; } .sidebar { min-height: 0; padding: 10px; } .sidebarHeading, .sidebarIdentity { display: none; } .navigation, .sidebarLinks { display: flex; gap: 6px; margin: 0; overflow-x: auto; scrollbar-width: thin; } .sidebarLinks { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgb(255 255 255 / 17%); } .navLink, .sidebarLink { flex: 0 0 auto; min-height: 42px; } .content { padding: 25px 0 0; } .intro { align-items: flex-start; margin-top: 26px; } .roleBadge { margin-top: 3px; } }
 @media (max-width: 520px) { .workspace { width: calc(100% - 28px); } .intro { display: block; } .roleBadge { display: inline-flex; margin-top: 12px; } .connectionNotice { margin-top: 20px; padding: 13px; } .grid { grid-template-columns: 1fr; gap: 10px; } .card { min-height: 170px; padding: 17px; } .section { margin-top: 26px; } }
 @media (prefers-reduced-motion: reduce) { .navLink { transition: none; } }

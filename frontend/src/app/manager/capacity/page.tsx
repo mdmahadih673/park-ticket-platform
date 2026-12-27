@@ -7,6 +7,13 @@ export default function ManagerCapacityPlaceholderPage() {
       eyebrow="Park management"
       title="Capacity and entry"
       description="This page is reserved for the documented park capacity and general entry settings."
+      navigationItems={[
+        { label: "Overview", href: "/manager" },
+        { label: "Capacity and entry", href: "/manager/capacity" },
+        { label: "Operators", href: "/manager/operators" },
+        { label: "Park Staff", href: "/manager/staff" },
+      ]}
+      activeHref="/manager/capacity"
     />
   );
 }

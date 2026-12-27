@@ -1,10 +1,16 @@
-import { RoleDashboard, type DashboardRole } from "@/components/dashboard/role-dashboard";
+import {
+  RoleDashboard,
+  type DashboardNavigationItem,
+  type DashboardRole,
+} from "@/components/dashboard/role-dashboard";
 
 type DashboardPlaceholderPageProps = {
   allowedRoles: DashboardRole[];
   eyebrow: string;
   title: string;
   description: string;
+  navigationItems: DashboardNavigationItem[];
+  activeHref: string;
 };
 
 export function DashboardPlaceholderPage({
@@ -12,6 +18,8 @@ export function DashboardPlaceholderPage({
   eyebrow,
   title,
   description,
+  navigationItems,
+  activeHref,
 }: DashboardPlaceholderPageProps) {
   return (
     <RoleDashboard
@@ -19,6 +27,8 @@ export function DashboardPlaceholderPage({
       eyebrow={eyebrow}
       title={title}
       description={description}
+      navigationItems={navigationItems}
+      activeHref={activeHref}
       sections={[
         {
           title: "Page structure ready",

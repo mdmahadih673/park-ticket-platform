@@ -7,6 +7,13 @@ export default function ManagerStaffPlaceholderPage() {
       eyebrow="Park management"
       title="Park Staff"
       description="This page is reserved for the documented Park Staff account workspace."
+      navigationItems={[
+        { label: "Overview", href: "/manager" },
+        { label: "Capacity and entry", href: "/manager/capacity" },
+        { label: "Operators", href: "/manager/operators" },
+        { label: "Park Staff", href: "/manager/staff" },
+      ]}
+      activeHref="/manager/staff"
     />
   );
 }

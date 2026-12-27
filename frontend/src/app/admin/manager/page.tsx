@@ -7,6 +7,12 @@ export default function AdminManagerPlaceholderPage() {
       eyebrow="Platform administration"
       title="Primary Park Manager"
       description="This page is reserved for the documented platform-level Manager assignment workflow."
+      navigationItems={[
+        { label: "Park setup", href: "/admin/park" },
+        { label: "Park Manager", href: "/admin/manager" },
+        { label: "Platform settings", href: "/admin/settings" },
+      ]}
+      activeHref="/admin/manager"
     />
   );
 }

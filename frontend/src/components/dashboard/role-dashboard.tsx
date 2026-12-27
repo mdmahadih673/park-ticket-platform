@@ -22,12 +22,19 @@ export type DashboardSection = {
   description: string;
 };
 
+export type DashboardNavigationItem = {
+  label: string;
+  href: string;
+};
+
 type RoleDashboardProps = {
   allowedRoles: DashboardRole[];
   eyebrow: string;
   title: string;
   description: string;
   sections: DashboardSection[];
+  navigationItems?: DashboardNavigationItem[];
+  activeHref?: string;
 };
 
 const roleHome: Record<DashboardRole, string> = {
@@ -45,6 +52,8 @@ export function RoleDashboard({
   title,
   description,
   sections,
+  navigationItems,
+  activeHref,
 }: RoleDashboardProps) {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
@@ -57,6 +66,9 @@ export function RoleDashboard({
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase())
     .join("") || "U";
+  const workspaceItems = navigationItems ?? (role
+    ? [{ label: "Overview", href: roleHome[role] }]
+    : []);
 
   useEffect(() => {
     if (isPending) return;
@@ -81,16 +93,29 @@ export function RoleDashboard({
             <strong>{eyebrow}</strong>
           </div>
           <nav className={styles.navigation} aria-label="Workspace pages">
-            <Link className={`${styles.navLink} ${styles.navLinkActive}`} href={role ? roleHome[role] : "/"} aria-current="page">
-              <LayoutDashboard size={18} aria-hidden="true" /> Overview
-            </Link>
-            <Link className={styles.navLink} href="/">
-              <Home size={18} aria-hidden="true" /> Park home
-            </Link>
-            <Link className={styles.navLink} href="/profile">
-              <UserRound size={18} aria-hidden="true" /> My profile
-            </Link>
+            {workspaceItems.map((item) => {
+              const isActive = (activeHref ?? roleHome[role ?? "CUSTOMER"]) === item.href;
+              return (
+                <Link
+                  className={isActive ? `${styles.navLink} ${styles.navLinkActive}` : styles.navLink}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  key={item.href}
+                >
+                  {isActive ? <LayoutDashboard size={18} aria-hidden="true" /> : <span className={styles.navBullet} aria-hidden="true" />}
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
+          <div className={styles.sidebarLinks}>
+            <Link className={styles.sidebarLink} href="/">
+              <Home size={17} aria-hidden="true" /> Park home
+            </Link>
+            <Link className={styles.sidebarLink} href="/profile">
+              <UserRound size={17} aria-hidden="true" /> My profile
+            </Link>
+          </div>
           <div className={styles.sidebarIdentity}>
             <span className={styles.identityAvatar} aria-hidden="true">{initials}</span>
             <span className={styles.identityCopy}>

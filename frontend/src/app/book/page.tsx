@@ -7,6 +7,11 @@ export default function BookingPlaceholderPage() {
       eyebrow="Customer workspace"
       title="Ticket booking"
       description="The booking page layout is ready for the approved booking flow."
+      navigationItems={[
+        { label: "My bookings", href: "/my-bookings" },
+        { label: "Book tickets", href: "/book" },
+      ]}
+      activeHref="/book"
     />
   );
 }

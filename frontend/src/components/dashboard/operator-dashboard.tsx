@@ -29,6 +29,10 @@ export function OperatorDashboard() {
       description={isShop
         ? "A business dashboard for products, employees, inventory, pricing, and sales belonging to your shop."
         : "A separate business dashboard for activities, services, bookings, schedules, employees, and sales belonging to your entertainment center."}
+      navigationItems={[
+        { label: "Overview", href: "/operator" },
+        { label: isShop ? "Shop profile" : "Entertainment profile", href: "/operator/profile" },
+      ]}
       sections={isShop ? shopSections : entertainmentSections}
     />
   );
