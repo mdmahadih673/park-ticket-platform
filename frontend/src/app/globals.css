@@ -74,6 +74,7 @@ body {
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 25px; margin-top: 34px; }
 .book-button { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 14px; padding: 0 22px; border-radius: 8px; color: var(--foreground); background: var(--booking-accent); font-size: 15px; font-weight: 700; text-decoration: none; transition: background-color 150ms ease, transform 150ms ease; }
 .book-button:hover { color: var(--primary-foreground); background: var(--booking-accent-hover); transform: translateY(-1px); }
+.book-button:focus-visible { outline-color: var(--primary-foreground); box-shadow: 0 0 0 3px var(--foreground); }
 .explore-link { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; color: var(--foreground); font-size: 14px; font-weight: 650; text-decoration: none; }
 .explore-link span { color: var(--primary); font-size: 18px; transition: transform 150ms ease; }
 .explore-link:hover span { transform: translateY(3px); }
