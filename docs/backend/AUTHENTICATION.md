@@ -29,15 +29,12 @@ Do not accept these values from public registration input. `input: false` is imp
 Better Auth additional fields are otherwise writable by default.
 [Better Auth additional fields](https://better-auth.com/docs/concepts/typescript)
 
-**Implementation gap:** the current `createAuth` in `backend/src/lib/auth.ts` does not yet declare
-`user.additionalFields`. The table above records the required field mapping; implement and migrate
-it before relying on these values in sessions or authorization.
+`backend/src/lib/auth.ts` declares these fields as server-owned Better Auth additional fields. Public
+registration therefore receives the `CUSTOMER` default and cannot submit a privileged role. The
+frontend client mirrors these field types with `inferAdditionalFields`; this is for client typing,
+not a security boundary.
 
-Because frontend and backend are separately deployed, the frontend auth client should declare the
-same additional field types with Better Auth's `inferAdditionalFields` client plugin when the server
-mapping is implemented. The current [auth client](../../frontend/src/lib/auth-client.ts) does not
-yet infer these custom fields. Keep server authorization authoritative; client type inference is not
-a security control.
+Keep server authorization authoritative; client type inference is not a security control.
 [Better Auth additional fields and client inference](https://better-auth.com/docs/concepts/typescript)
 
 ## Sign-in methods
@@ -73,8 +70,9 @@ proxy path so browser cookies remain first-party on the frontend origin. Better 
 separate from the custom `/api/v1/*` REST API and are not defined in the `/api/v1` OpenAPI paths.
 
 For Google OAuth, Better Auth uses the frontend origin as `BETTER_AUTH_URL` and the `/api/auth`
-base path. The Next.js `/api/auth/[...path]` route forwards callback requests to Express at
-`/api/auth/*`; sign-in initiation continues through the existing `/api/backend/*` proxy. This keeps
+base path. The Next.js `/api/auth/[...all]` route forwards callback requests to the existing Express
+Better Auth instance at `/api/auth/*`; sign-in initiation continues through the existing
+`/api/backend/*` proxy. The frontend does not create a second Better Auth or MongoDB connection. This keeps
 Better Auth's server route base aligned with Express while the browser receives its session cookie
 on the frontend origin. Configure `BETTER_AUTH_URL` as the frontend origin only (for example,
 `https://<frontend-domain>`). The resulting Google Authorized redirect URI is:
@@ -114,3 +112,8 @@ checks, role checks, ownership, and operator approval. The role and other domain
 obtained from trusted stored/session data and must never be trusted from request bodies. Exact
 permissions and unresolved permissions are defined in [AUTHORIZATION.md](./AUTHORIZATION.md) and
 [ROLE_PERMISSIONS.md](../domain/ROLE_PERMISSIONS.md). Keep `UD-001`–`UD-006` unresolved.
+
+The frontend `src/proxy.ts` validates the Better Auth session against Express before serving profile
+and role dashboard routes. It redirects unauthenticated or inactive users to sign-in and redirects
+users without the route's role to their own role home. Client-side session checks remain for UI
+state; they do not replace this server-side route check or backend authorization for API resources.

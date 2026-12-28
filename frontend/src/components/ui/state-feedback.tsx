@@ -1,10 +1,12 @@
-import { cn } from "@/lib/utils";
-
 type StateCopyProps = {
   title: string;
   description?: string;
   className?: string;
 };
+
+function classNames(...values: Array<string | undefined>) {
+  return values.filter(Boolean).join(" ");
+}
 
 type LoadingSkeletonProps = {
   label?: string;
@@ -19,7 +21,7 @@ export function LoadingSkeleton({
     <div
       aria-label={label}
       aria-live="polite"
-      className={cn("state-message state-message--loading", className)}
+      className={classNames("state-message state-message--loading", className)}
       role="status"
     >
       <span aria-hidden="true" className="state-skeleton state-skeleton--long" />
@@ -32,7 +34,7 @@ export function EmptyState({ title, description, className }: StateCopyProps) {
   return (
     <div
       aria-live="polite"
-      className={cn("state-message state-message--empty", className)}
+      className={classNames("state-message state-message--empty", className)}
       role="status"
     >
       <p className="state-message__title">{title}</p>
@@ -46,7 +48,7 @@ export function ErrorBanner({ title, description, className }: StateCopyProps) {
     <div
       aria-atomic="true"
       aria-live="assertive"
-      className={cn("state-message state-message--error", className)}
+      className={classNames("state-message state-message--error", className)}
       role="alert"
     >
       <p className="state-message__title">{title}</p>

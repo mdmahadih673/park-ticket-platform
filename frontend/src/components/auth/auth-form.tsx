@@ -33,6 +33,7 @@ export function AuthForm({ mode, demoAccounts = [] }: AuthFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedDemo, setSelectedDemo] = useState<string | null>(null);
@@ -41,11 +42,22 @@ export function AuthForm({ mode, demoAccounts = [] }: AuthFormProps) {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
+
+    if (isRegister && !name.trim()) {
+      setError("Enter your full name.");
+      return;
+    }
+
+    if (isRegister && password !== confirmPassword) {
+      setError("Passwords do not match.");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
       const result = isRegister
-        ? await authClient.signUp.email({ name, email, password })
+        ? await authClient.signUp.email({ name: name.trim(), email: email.trim(), password })
         : await authClient.signIn.email({ email, password });
 
       if (result.error) {
@@ -58,10 +70,28 @@ export function AuthForm({ mode, demoAccounts = [] }: AuthFormProps) {
       }
 
       const role = result.data?.user.role;
-      router.replace(isRegister ? "/" : dashboardByRole[role ?? ""] ?? "/");
+      router.replace(dashboardByRole[role ?? ""] ?? "/");
       router.refresh();
     } catch {
       setError("The service is unavailable right now. Please try again in a moment.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  async function handleGoogleSignIn() {
+    setError(null);
+    setIsSubmitting(true);
+    try {
+      const result = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/auth/complete",
+      });
+      if (result.error) {
+        setError("Google sign-in is unavailable right now. Please use email and password.");
+      }
+    } catch {
+      setError("Google sign-in is unavailable right now. Please use email and password.");
     } finally {
       setIsSubmitting(false);
     }
@@ -129,11 +159,28 @@ export function AuthForm({ mode, demoAccounts = [] }: AuthFormProps) {
                 type="password"
                 name="password"
                 autoComplete={isRegister ? "new-password" : "current-password"}
+                minLength={isRegister ? 8 : undefined}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 required
               />
             </label>
+
+            {isRegister && (
+              <label className="auth-field">
+                Confirm password
+                <input
+                  className="auth-input"
+                  type="password"
+                  name="confirmPassword"
+                  autoComplete="new-password"
+                  minLength={8}
+                  value={confirmPassword}
+                  onChange={(event) => setConfirmPassword(event.target.value)}
+                  required
+                />
+              </label>
+            )}
 
             {error && <p className="auth-feedback" role="alert">{error}</p>}
 
@@ -145,6 +192,16 @@ export function AuthForm({ mode, demoAccounts = [] }: AuthFormProps) {
                   : "Sign in"}
             </button>
           </form>
+
+          <div className="auth-divider" aria-hidden="true"><span>or</span></div>
+          <button
+            className="auth-google"
+            type="button"
+            onClick={handleGoogleSignIn}
+            disabled={isSubmitting}
+          >
+            Continue with Google
+          </button>
 
           {!isRegister && process.env.NODE_ENV === "development" && (
             <>

@@ -1,12 +1,9 @@
 "use client";
 
-import { createAuthClient } from "better-auth/react";
 import { inferAdditionalFields } from "better-auth/client/plugins";
+import { createAuthClient } from "better-auth/react";
 
-/**
- * Better Auth client routed through the Next.js /api/backend/* proxy
- * so session cookies remain first-party on the frontend origin.
- */
+/** Keep browser auth on the same-origin Next.js proxy; Express owns Better Auth. */
 export const authClient = createAuthClient({
   basePath: "/api/backend/api/auth",
   plugins: [
@@ -19,3 +16,5 @@ export const authClient = createAuthClient({
     }),
   ],
 });
+
+export const { signIn, signUp, useSession } = authClient;
