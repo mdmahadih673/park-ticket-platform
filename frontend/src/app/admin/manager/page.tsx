@@ -1,4 +1,5 @@
 import { RoleDashboard } from "@/components/dashboard/role-dashboard";
+import { AdminParkRecords } from "@/app/admin/admin-park-records";
 
 const navigationItems = [
   { label: "Overview", href: "/admin" },
@@ -17,16 +18,8 @@ export default function AdminManagerPlaceholderPage() {
       description="Review the designated manager assignment for the single park."
       navigationItems={navigationItems}
       activeHref="/admin/manager"
-      sections={[
-        {
-          title: "Current assignment",
-          description: "The current Primary Park Manager cannot be displayed because no manager-read endpoint is implemented.",
-        },
-        {
-          title: "Assignment workflow",
-          description: "The documented initial provisioning contract creates the manager with the park. A manager assignment or reassignment interface is not available in the current backend.",
-        },
-      ]}
+      statusContent={<AdminParkRecords managersOnly />}
+      sections={[]}
     />
   );
 }
