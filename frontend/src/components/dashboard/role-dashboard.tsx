@@ -38,6 +38,8 @@ type RoleDashboardProps = {
   activeHref?: string;
   previewRole?: DashboardRole;
   statusContent?: ReactNode;
+  superAdminLayout?: boolean;
+  showProfile?: boolean;
 };
 
 const roleHome: Record<DashboardRole, string> = {
@@ -59,6 +61,8 @@ export function RoleDashboard({
   activeHref,
   previewRole,
   statusContent,
+  superAdminLayout = false,
+  showProfile = false,
 }: RoleDashboardProps) {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
@@ -75,6 +79,7 @@ export function RoleDashboard({
   const workspaceItems = navigationItems ?? (role
     ? [{ label: "Overview", href: roleHome[role] }]
     : []);
+  const profileHref = superAdminLayout ? "/admin/profile" : "/profile";
 
   useEffect(() => {
     if (isDeveloperPreview || isPending) return;
@@ -90,8 +95,11 @@ export function RoleDashboard({
   }
 
   return (
-    <main className={styles.page}>
-      <SiteHeader variant="dashboard" />
+    <main className={superAdminLayout ? `${styles.page} ${styles.superAdminPage}` : styles.page}>
+      <SiteHeader
+        variant="dashboard"
+        {...(superAdminLayout ? { title, profileHref } : {})}
+      />
       <div className={styles.workspace}>
         <aside className={styles.sidebar} aria-label="Dashboard navigation">
           <div className={styles.sidebarHeading}>
@@ -118,7 +126,11 @@ export function RoleDashboard({
             <Link className={styles.sidebarLink} href="/">
               <Home size={17} aria-hidden="true" /> Park home
             </Link>
-            <Link className={styles.sidebarLink} href="/profile">
+            <Link
+              className={activeHref === profileHref ? `${styles.sidebarLink} ${styles.sidebarLinkActive}` : styles.sidebarLink}
+              href={profileHref}
+              aria-current={activeHref === profileHref ? "page" : undefined}
+            >
               <UserRound size={17} aria-hidden="true" /> My profile
             </Link>
           </div>
@@ -141,7 +153,7 @@ export function RoleDashboard({
         </aside>
 
         <section className={styles.content} aria-labelledby="dashboard-title">
-          <div className={styles.breadcrumb}><span>Workspace</span><span aria-hidden="true">/</span><strong>Overview</strong></div>
+          <div className={styles.breadcrumb}><span>Workspace</span><span aria-hidden="true">/</span><strong>{superAdminLayout ? title : "Overview"}</strong></div>
           <header className={styles.intro}>
             <div>
               <p className={styles.eyebrow}>{eyebrow}</p>
@@ -157,7 +169,24 @@ export function RoleDashboard({
             </p>
           )}
 
-          {!statusContent && (
+          {showProfile && session && (
+            <section className={styles.profileCard} aria-label="Authenticated profile">
+              <div className={styles.profileIdentity}>
+                <span className={styles.profileAvatar} aria-hidden="true">{initials}</span>
+                <div>
+                  <h2>{displayName}</h2>
+                  <p>{session.user.email}</p>
+                </div>
+              </div>
+              <dl className={styles.profileDetails}>
+                <div><dt>Name</dt><dd>{session.user.name?.trim() || "Not added"}</dd></div>
+                <div><dt>Email</dt><dd>{session.user.email}</dd></div>
+                <div><dt>Role</dt><dd>{role?.replaceAll("_", " ")}</dd></div>
+              </dl>
+            </section>
+          )}
+
+          {!showProfile && !statusContent && (
             <div className={styles.connectionNotice} role="status">
               <span className={styles.noticeIcon}><CircleDashed size={18} aria-hidden="true" /></span>
               <div>
@@ -169,7 +198,7 @@ export function RoleDashboard({
 
           {statusContent}
 
-          <section className={styles.section} aria-label={`${title} areas`}>
+          {!showProfile && <section className={styles.section} aria-label={`${title} areas`}>
             <div className={styles.sectionHeading}>
               <div><h2>Workspace areas</h2><p>Tools available in this workspace</p></div>
             </div>
@@ -186,7 +215,7 @@ export function RoleDashboard({
                 </article>
               ))}
             </div>
-          </section>
+          </section>}
         </section>
       </div>
     </main>

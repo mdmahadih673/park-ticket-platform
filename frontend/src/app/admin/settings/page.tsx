@@ -11,6 +11,7 @@ export default function AdminSettingsPlaceholderPage() {
   return (
     <RoleDashboard
       allowedRoles={["SUPER_ADMIN"]}
+      superAdminLayout
       eyebrow="Platform administration"
       title="Platform settings"
       description="Review the platform settings contract and current service availability."

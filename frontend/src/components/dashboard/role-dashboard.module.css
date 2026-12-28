@@ -1,4 +1,5 @@
 .page { --primary: #0f172a; --primary-foreground: #fff; --booking-accent: #d97706; min-height: 100svh; color: var(--foreground); background: #f3f6fa; }
+.superAdminPage { --primary: #14233b; --foreground: #14233b; --background: #f4f7fa; --booking-accent: #f36b2b; background: #f4f7fa; }
 .loading { display: grid; min-height: 100svh; place-items: center; padding: 24px; background: var(--background); }
 .workspace { display: grid; width: min(calc(100% - 48px), 1400px); min-height: calc(100svh - 102px); grid-template-columns: 248px minmax(0, 1fr); gap: 24px; margin: 8px auto 0; padding-bottom: 32px; }
 .sidebar { display: flex; min-height: 620px; flex-direction: column; padding: 20px 14px; border: 1px solid var(--primary); border-radius: 16px; color: #fff; background: var(--primary); }
@@ -14,6 +15,8 @@
 .sidebarLinks { display: grid; gap: 4px; margin-top: 16px; padding-top: 13px; border-top: 1px solid rgb(255 255 255 / 17%); }
 .sidebarLink { display: flex; min-height: 42px; align-items: center; gap: 10px; padding: 0 11px; border-radius: 9px; color: #cbd5e1; font-size: 13px; text-decoration: none; }
 .sidebarLink:hover { color: #fff; background: rgb(255 255 255 / 10%); }
+.sidebarLinkActive { border-left: 3px solid var(--booking-accent); color: #fff; background: rgb(255 255 255 / 13%); font-weight: 700; }
+.sidebarLinkActive:hover { color: #fff; background: rgb(255 255 255 / 16%); }
 .sidebarIdentity { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 15px 7px 3px; border-top: 1px solid rgb(255 255 255 / 17%); }
 .identityAvatar { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid rgb(255 255 255 / 35%); border-radius: 50%; color: var(--primary); background: #fff; font-size: 12px; font-weight: 750; }
 .identityCopy { display: grid; min-width: 0; gap: 3px; }
@@ -43,7 +46,17 @@
 .card p { margin: 7px 0 15px; color: var(--muted-foreground); font-size: 12px; line-height: 1.5; }
 .cardFooter { display: flex; align-items: center; gap: 7px; margin-top: auto; color: #64748b; font-size: 10px; font-weight: 650; }
 .statusDot { width: 7px; height: 7px; border-radius: 50%; background: var(--booking-accent); }
+.profileCard { max-width: 640px; margin-top: 26px; padding: clamp(20px, 3vw, 32px); border: 1px solid #dce4ec; border-radius: 14px; background: #fff; }
+.profileIdentity { display: flex; align-items: center; gap: 15px; }
+.profileAvatar { display: grid; width: 52px; height: 52px; flex: 0 0 auto; place-items: center; border: 1px solid rgb(20 35 59 / 15%); border-radius: 50%; color: #14233b; background: #edf2f7; font-size: 15px; font-weight: 750; }
+.profileIdentity h2 { margin: 0; color: #14233b; font-size: 18px; font-weight: 700; }
+.profileIdentity p { margin: 4px 0 0; color: #475569; font-size: 13px; }
+.profileDetails { display: grid; margin: 24px 0 0; }
+.profileDetails > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid #e2e8f0; }
+.profileDetails dt { color: #475569; font-size: 13px; }
+.profileDetails dd { margin: 0; overflow-wrap: anywhere; color: #14233b; font-size: 14px; font-weight: 600; }
 @media (max-width: 1040px) { .workspace { grid-template-columns: 210px minmax(0, 1fr); gap: 18px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .workspace { display: block; width: min(calc(100% - 32px), 600px); margin-top: 0; } .sidebar { min-height: 0; padding: 10px; } .sidebarHeading, .sidebarIdentity { display: none; } .navigation, .sidebarLinks { display: flex; gap: 6px; margin: 0; overflow-x: auto; scrollbar-width: thin; } .sidebarLinks { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgb(255 255 255 / 17%); } .navLink, .sidebarLink { flex: 0 0 auto; min-height: 42px; } .content { padding: 25px 0 0; } .intro { align-items: flex-start; margin-top: 26px; } .roleBadge { margin-top: 3px; } }
+@media (max-width: 720px) { .superAdminPage .navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; overflow: visible; } .superAdminPage .navLink { min-width: 0; min-height: 40px; flex: initial; gap: 7px; padding: 5px 8px; font-size: 12px; white-space: normal; } .superAdminPage .sidebarLinks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; overflow: visible; } .superAdminPage .sidebarLink { min-width: 0; min-height: 40px; gap: 7px; padding: 4px 8px; font-size: 12px; white-space: normal; } }
 @media (max-width: 520px) { .workspace { width: calc(100% - 28px); } .intro { display: block; } .roleBadge { display: inline-flex; margin-top: 12px; } .connectionNotice { margin-top: 20px; padding: 13px; } .grid { grid-template-columns: 1fr; gap: 10px; } .card { min-height: 170px; padding: 17px; } .section { margin-top: 26px; } }
 @media (prefers-reduced-motion: reduce) { .navLink { transition: none; } }

@@ -11,6 +11,7 @@ export default function AdminManagerPlaceholderPage() {
   return (
     <RoleDashboard
       allowedRoles={["SUPER_ADMIN"]}
+      superAdminLayout
       eyebrow="Platform administration"
       title="Primary Park Manager"
       description="Review the designated manager assignment for the single park."

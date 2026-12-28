@@ -38,7 +38,11 @@ function dashboardPathFor(role: string | null | undefined) {
   }
 }
 
-function AccountActions({ mobile = false, dashboard = false }: { mobile?: boolean; dashboard?: boolean }) {
+function AccountActions({
+  mobile = false,
+  dashboard = false,
+  profileHref = "/profile",
+}: { mobile?: boolean; dashboard?: boolean; profileHref?: string }) {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
 
@@ -84,7 +88,7 @@ function AccountActions({ mobile = false, dashboard = false }: { mobile?: boolea
             <strong>{displayName}</strong>
             <span>{email}</span>
           </div>
-          <Link href="/profile">View profile</Link>
+          <Link href={profileHref}>View profile</Link>
           {dashboardHref ? <Link href={dashboardHref}>Dashboard</Link> : null}
           <button onClick={signOut} type="button">Sign out</button>
         </div>
@@ -93,15 +97,20 @@ function AccountActions({ mobile = false, dashboard = false }: { mobile?: boolea
   );
 }
 
-export function SiteHeader({ variant = "home" }: { variant?: "home" | "dashboard" }) {
+export function SiteHeader({
+  variant = "home",
+  title,
+  profileHref,
+}: { variant?: "home" | "dashboard"; title?: string; profileHref?: string }) {
   if (variant === "dashboard") {
     return (
-      <header className={styles.dashboardHeader}>
+      <header className={title ? `${styles.dashboardHeader} ${styles.dashboardHeaderTitled}` : styles.dashboardHeader}>
         <Link className={styles.dashboardBrand} href="/" aria-label="Parkside home">
           <span className={styles.dashboardBrandMark} aria-hidden="true"><Leaf size={19} strokeWidth={2.1} /></span>
           <span>Parkside<span className={styles.brandDot}>.</span></span>
         </Link>
-        <AccountActions dashboard />
+        {title && <span className={styles.dashboardPageTitle}>{title}</span>}
+        <AccountActions dashboard {...(profileHref ? { profileHref } : {})} />
       </header>
     );
   }

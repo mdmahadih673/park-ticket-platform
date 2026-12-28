@@ -35,5 +35,9 @@
 .dashboardActions { display: flex; }
 .dashboardHeader .accountActionsMobile { display: grid; }
 .brandDot { color: var(--booking-accent, #d97706); }
+.dashboardHeaderTitled { width: min(calc(100% - 48px), 1400px); justify-content: initial; gap: clamp(20px, 4vw, 56px); }
+.dashboardPageTitle { min-width: 0; overflow: hidden; color: var(--foreground); font-size: 15px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.dashboardHeaderTitled .dashboardActions { margin-left: auto; }
 @media (max-width: 560px) { .dashboardHeader { width: 100%; } }
+@media (max-width: 560px) { .dashboardHeaderTitled { width: calc(100% - 28px); gap: 12px; } .dashboardHeaderTitled .accountProfileName { display: none; } .dashboardPageTitle { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .accountLoading { animation: none; } .accountMenuChevron { transition: none; } }

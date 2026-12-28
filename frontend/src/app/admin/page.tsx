@@ -12,6 +12,7 @@ export function SuperAdminOverview({ preview = false }: { preview?: boolean }) {
   return (
     <RoleDashboard
       allowedRoles={["SUPER_ADMIN"]}
+      superAdminLayout
       {...(preview ? { previewRole: "SUPER_ADMIN" as const } : {})}
       eyebrow="Platform administration"
       title="Platform overview"

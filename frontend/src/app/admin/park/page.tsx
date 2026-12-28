@@ -11,6 +11,7 @@ export default function SuperAdminParkSetupPage() {
   return (
     <RoleDashboard
       allowedRoles={["SUPER_ADMIN"]}
+      superAdminLayout
       eyebrow="Single-park setup"
       title="Park setup"
       description="Review the documented setup fields for the platform's single park."
