@@ -1,10 +1,63 @@
-.preview { margin-top: 24px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
-.previewLabel { margin: 0; color: var(--primary); font-size: 11px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
-.preview h3 { margin: 6px 0 0; color: var(--foreground); font-size: 15px; }
-.previewNote { margin: 5px 0 12px; color: var(--muted-foreground); font-size: 12px; line-height: 1.5; }
-.previewLinks { display: flex; flex-wrap: wrap; gap: 7px; }
-.previewLink { display: inline-flex; min-height: 40px; align-items: center; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; color: var(--foreground); background: var(--background); font: inherit; font-size: 12px; font-weight: 650; text-decoration: none; cursor: pointer; }
-.previewLink:hover { border-color: var(--primary); color: var(--primary); }
-.previewLink:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
-.previewLink:disabled { border-style: dashed; color: var(--muted-foreground); cursor: not-allowed; opacity: .72; }
-.selectedDemo { margin: 10px 0 0; color: var(--primary); font-size: 12px; font-weight: 650; }
+.demoSection {
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.demoSection summary {
+  width: fit-content;
+  min-height: 38px;
+  padding: 11px 0 5px;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demoSection summary:hover {
+  color: var(--primary);
+}
+
+.previewLinks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  padding: 8px 0 2px;
+}
+
+.previewLink {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--foreground);
+  background: var(--card);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.previewLink:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.previewLink:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.selectedDemo {
+  margin: 8px 0 0;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
